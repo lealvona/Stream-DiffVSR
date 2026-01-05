@@ -16,15 +16,22 @@ Diffusion-based video super-resolution (VSR) methods achieve strong perceptual q
 
 ## Usage
 
-### Environment 
-The code is based on Python 3.9, CUDA 11, and [diffusers](https://github.com/huggingface/diffusers), and our development and testing are primarily conducted on Ubuntu 24.04 LTS.
+### Environment
+The code requires Python >=3.10, CUDA 12.x, and [diffusers](https://github.com/huggingface/diffusers), and our development and testing are primarily conducted on Ubuntu 24.04 LTS. This setup is compatible with RTX 5090 and other modern NVIDIA GPUs.
 
-### Conda setup
+### Setup with UV
+[UV](https://github.com/astral-sh/uv) is a fast Python package installer. Install it first:
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
+
+Then set up the project:
+```bash
 git clone https://github.com/jamichss/Stream-DiffVSR.git
 cd Stream-DiffVSR
-conda env create -f requirements.yml
-conda activate stream-diffvsr
+uv venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+uv pip install -e .
 ```
 ### Pretrained models
 Pretrained models are available [here](https://huggingface.co/Jamichsu/Stream-DiffVSR). You don't need to download them explicitly as they are fetched with inference code.
